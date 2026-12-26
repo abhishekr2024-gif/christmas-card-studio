@@ -1,0 +1,751 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#123c30">
+<title>Christmas Card Studio</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #f1f4ef;
+  color: #18372d;
+}
+
+header {
+  text-align: center;
+  padding: 35px 15px;
+  background: linear-gradient(135deg, #10392d, #236449);
+  color: white;
+}
+
+header h1 {
+  font-family: Georgia, serif;
+  font-size: clamp(30px, 7vw, 48px);
+  margin: 8px 0;
+}
+
+header p {
+  color: #e4eee7;
+  font-size: 14px;
+}
+
+main {
+  width: min(1100px, 94%);
+  margin: 25px auto;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 22px;
+  align-items: start;
+}
+
+.panel {
+  background: white;
+  padding: 22px;
+  border-radius: 16px;
+  box-shadow: 0 5px 22px #173b2d12;
+}
+
+h2 {
+  font-family: Georgia, serif;
+  margin-top: 0;
+}
+
+.field {
+  margin-bottom: 15px;
+}
+
+label {
+  display: block;
+  font-weight: bold;
+  font-size: 14px;
+  margin-bottom: 7px;
+}
+
+input, textarea, select {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #ccd8cf;
+  border-radius: 9px;
+  font-size: 15px;
+  background: white;
+  color: #18372d;
+}
+
+textarea {
+  min-height: 100px;
+  resize: vertical;
+}
+
+input:focus, textarea:focus, select:focus {
+  outline: 2px solid #4b9970;
+  border-color: transparent;
+}
+
+.two {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.color-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+input[type="color"] {
+  width: 55px;
+  height: 42px;
+  padding: 3px;
+  cursor: pointer;
+}
+
+.checks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.checks label {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-weight: normal;
+}
+
+.checks input {
+  width: auto;
+}
+
+button {
+  border: none;
+  padding: 13px 16px;
+  border-radius: 9px;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: bold;
+}
+
+button:active {
+  transform: scale(.98);
+}
+
+.primary {
+  background: #18563e;
+  color: white;
+  flex: 1;
+}
+
+.secondary {
+  background: #e8efe9;
+  color: #18563e;
+}
+
+.actions {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: 18px;
+}
+
+.preview-panel {
+  position: sticky;
+  top: 12px;
+}
+
+.preview-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+
+.preview-heading small {
+  color: #728078;
+  font-size: 10px;
+}
+
+.card-area {
+  background: #e7eee7;
+  padding: 16px;
+  border-radius: 13px;
+}
+
+.card {
+  --accent: #174d3b;
+  --highlight: #a8323b;
+  --paper: #fffaf0;
+
+  position: relative;
+  overflow: hidden;
+  min-height: 440px;
+  aspect-ratio: 4 / 5;
+  background: var(--paper);
+  color: var(--accent);
+  border: 9px double var(--accent);
+  padding: 30px 18px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  box-shadow: 0 10px 25px #18372d20;
+}
+
+.card::before,
+.card::after {
+  content: "✦";
+  position: absolute;
+  color: var(--highlight);
+  opacity: .35;
+  font-size: 65px;
+}
+
+.card::before {
+  top: 5px;
+  left: 8px;
+}
+
+.card::after {
+  bottom: 5px;
+  right: 8px;
+}
+
+.card .top {
+  letter-spacing: 4px;
+  font-size: 11px;
+  margin-bottom: 22px;
+}
+
+.card .decor {
+  font-size: clamp(25px, 6vw, 40px);
+  margin-bottom: 20px;
+  overflow-wrap: anywhere;
+}
+
+.card h3 {
+  font-family: Georgia, serif;
+  font-size: clamp(28px, 6vw, 45px);
+  color: var(--highlight);
+  margin: 0 0 20px;
+  overflow-wrap: anywhere;
+}
+
+.card .message {
+  font-family: Georgia, serif;
+  font-size: 17px;
+  line-height: 1.7;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.card .recipient {
+  margin-top: 22px;
+  font-size: 14px;
+}
+
+.card .sender {
+  font-family: Georgia, serif;
+  font-style: italic;
+  margin-top: 9px;
+  font-size: 17px;
+  overflow-wrap: anywhere;
+}
+
+.card .bottom {
+  margin-top: 23px;
+  font-size: 24px;
+  letter-spacing: 5px;
+}
+
+.card.modern {
+  border: 3px solid var(--accent);
+  border-radius: 20px;
+}
+
+.card.cozy {
+  border: 13px ridge var(--accent);
+}
+
+.card.night {
+  --paper: #102b3a;
+  --accent: #f7edcf;
+  --highlight: #f1c96e;
+}
+
+.hint {
+  color: #738077;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+footer {
+  text-align: center;
+  padding: 20px;
+  color: #718078;
+  font-size: 12px;
+}
+
+@media(max-width: 760px) {
+  main {
+    grid-template-columns: 1fr;
+  }
+
+  .preview-panel {
+    position: static;
+  }
+}
+
+@media(max-width: 380px) {
+  .two {
+    grid-template-columns: 1fr;
+  }
+
+  .panel {
+    padding: 15px;
+  }
+
+  .card {
+    min-height: 350px;
+    padding: 20px 12px;
+  }
+
+  .card .message {
+    font-size: 15px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div>✨ A LITTLE CHRISTMAS MAGIC ✨</div>
+  <h1>Christmas Card Studio</h1>
+  <p>Create your own personalised Christmas greeting card!</p>
+</header>
+
+<main>
+
+<section class="panel">
+  <h2>🎨 Design Your Card</h2>
+
+  <div class="field">
+    <label for="template">Choose Template</label>
+    <select id="template">
+      <option value="classic">Classic Christmas</option>
+      <option value="modern">Modern Minimal</option>
+      <option value="cozy">Festive & Cozy</option>
+      <option value="night">Winter Night</option>
+    </select>
+  </div>
+
+  <div class="two">
+    <div class="field">
+      <label for="recipient">Recipient Name</label>
+      <input id="recipient" maxlength="35"
+        placeholder="Enter recipient">
+    </div>
+
+    <div class="field">
+      <label for="sender">Your Name</label>
+      <input id="sender" maxlength="35"
+        placeholder="Enter your name">
+    </div>
+  </div>
+
+  <div class="field">
+    <label for="headline">Greeting Title</label>
+    <input id="headline" maxlength="45"
+      value="Merry Christmas!">
+  </div>
+
+  <div class="field">
+    <label for="message">Personalised Message</label>
+    <textarea id="message" maxlength="300">Wishing you a season filled with love, laughter and beautiful memories. May the magic of Christmas bring happiness, peace and joy to your life!</textarea>
+  </div>
+
+  <div class="two">
+    <div class="field">
+      <label for="accent">Main Colour</label>
+      <div class="color-row">
+        <input type="color" id="accent" value="#174d3b">
+        <span id="accentCode">#174D3B</span>
+      </div>
+    </div>
+
+    <div class="field">
+      <label for="highlight">Highlight Colour</label>
+      <div class="color-row">
+        <input type="color" id="highlight" value="#a8323b">
+        <span id="highlightCode">#A8323B</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="field">
+    <label>Christmas Decorations</label>
+
+    <div class="checks">
+      <label><input type="checkbox" class="decoration" value="🎄" checked> Tree</label>
+      <label><input type="checkbox" class="decoration" value="⭐" checked> Stars</label>
+      <label><input type="checkbox" class="decoration" value="❄️" checked> Snow</label>
+      <label><input type="checkbox" class="decoration" value="🎅"> Santa</label>
+      <label><input type="checkbox" class="decoration" value="🎁"> Gifts</label>
+    </div>
+  </div>
+
+  <div class="actions">
+    <button class="primary" id="downloadBtn">
+      ⬇ Download PNG
+    </button>
+
+    <button class="secondary" id="resetBtn">
+      ↻ Reset
+    </button>
+  </div>
+
+  <p class="hint">
+    Your card updates automatically as you customise it.
+    Download your finished creation as a PNG image.
+  </p>
+</section>
+
+<section class="panel preview-panel">
+  <div class="preview-heading">
+    <h2>🎄 Live Preview</h2>
+    <small>YOUR CREATION</small>
+  </div>
+
+  <div class="card-area">
+    <article class="card classic" id="card">
+
+      <div class="top">SEASON'S GREETINGS</div>
+
+      <div class="decor" id="previewDecor">
+        🎄 ⭐ ❄️
+      </div>
+
+      <h3 id="previewTitle">Merry Christmas!</h3>
+
+      <div class="message" id="previewMessage">
+        Wishing you a season filled with love, laughter and beautiful memories.
+      </div>
+
+      <div class="recipient" id="previewRecipient"></div>
+
+      <div class="sender" id="previewSender"></div>
+
+      <div class="bottom">✦ ❄ ✦</div>
+
+    </article>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  Christmas Card Studio · Created with Christmas Spirit ❤️
+</footer>
+
+<script>
+"use strict";
+
+const $ = id => document.getElementById(id);
+
+const defaults = {
+  template: "classic",
+  recipient: "",
+  sender: "",
+  headline: "Merry Christmas!",
+  message: "Wishing you a season filled with love, laughter and beautiful memories. May the magic of Christmas bring happiness, peace and joy to your life!",
+  accent: "#174d3b",
+  highlight: "#a8323b"
+};
+
+function getDecorations() {
+  return Array.from(
+    document.querySelectorAll(".decoration:checked")
+  ).map(item => item.value);
+}
+
+function updatePreview() {
+  const card = $("card");
+  const template = $("template").value;
+
+  card.className = "card " + template;
+
+  card.style.setProperty("--accent", $("accent").value);
+  card.style.setProperty("--highlight", $("highlight").value);
+
+  $("previewTitle").textContent =
+    $("headline").value.trim() || "Merry Christmas!";
+
+  $("previewMessage").textContent =
+    $("message").value.trim() ||
+    "Wishing you joy and happiness this Christmas!";
+
+  const recipient = $("recipient").value.trim();
+  const sender = $("sender").value.trim();
+
+  $("previewRecipient").textContent =
+    recipient ? "For " + recipient : "";
+
+  $("previewSender").textContent =
+    sender ? "With love, " + sender : "";
+
+  const decorations = getDecorations();
+
+  $("previewDecor").textContent =
+    decorations.length ? decorations.join("  ") : "✨";
+
+  $("accentCode").textContent =
+    $("accent").value.toUpperCase();
+
+  $("highlightCode").textContent =
+    $("highlight").value.toUpperCase();
+}
+
+// Update preview when the user changes anything.
+
+[
+  "template",
+  "recipient",
+  "sender",
+  "headline",
+  "message",
+  "accent",
+  "highlight"
+].forEach(id => {
+  $(id).addEventListener("input", updatePreview);
+});
+
+document.querySelectorAll(".decoration").forEach(item => {
+  item.addEventListener("change", updatePreview);
+});
+
+// Draw the finished card on a canvas for PNG export.
+
+function drawCard() {
+  const canvas = document.createElement("canvas");
+  const ctx = canvas.getContext("2d");
+
+  if (!ctx) {
+    throw new Error("Canvas is not supported.");
+  }
+
+  const width = 1200;
+  const height = 1500;
+
+  canvas.width = width;
+  canvas.height = height;
+
+  const template = $("template").value;
+  const accent = $("accent").value;
+  const highlight = $("highlight").value;
+
+  const background =
+    template === "night" ? "#102b3a" :
+    template === "cozy" ? "#fff4e4" :
+    "#fffaf0";
+
+  const textColor =
+    template === "night" ? "#f7edcf" : accent;
+
+  const titleColor =
+    template === "night" ? "#f1c96e" : highlight;
+
+  ctx.fillStyle = background;
+  ctx.fillRect(0, 0, width, height);
+
+  // Decorative borders.
+
+  ctx.strokeStyle = accent;
+  ctx.lineWidth = template === "cozy" ? 28 : 18;
+  ctx.strokeRect(35, 35, width - 70, height - 70);
+
+  ctx.strokeStyle = highlight;
+  ctx.lineWidth = 4;
+  ctx.strokeRect(65, 65, width - 130, height - 130);
+
+  // Corner ornaments.
+
+  ctx.globalAlpha = 0.2;
+  ctx.strokeStyle = highlight;
+  ctx.lineWidth = 5;
+
+  ctx.beginPath();
+  ctx.arc(70, 70, 150, 0, Math.PI * 2);
+  ctx.stroke();
+
+  ctx.beginPath();
+  ctx.arc(width - 70, height - 70, 150, 0, Math.PI * 2);
+  ctx.stroke();
+
+  ctx.globalAlpha = 1;
+
+  ctx.textAlign = "center";
+  ctx.textBaseline = "alphabetic";
+
+  const decorations = getDecorations();
+  const ornament = decorations.length ?
+    decorations.join("  ") : "✨";
+
+  // Top heading.
+
+  ctx.fillStyle = textColor;
+  ctx.font = "28px Arial";
+  ctx.fillText("S E A S O N ' S   G R E E T I N G S",
+    width / 2, 260);
+
+  // Christmas decorations.
+
+  ctx.font = "75px Arial";
+  ctx.fillText(ornament, width / 2, 430);
+
+  // Greeting title.
+
+  ctx.fillStyle = titleColor;
+  ctx.font = "bold 95px Georgia";
+
+  const title = $("headline").value.trim() ||
+    "Merry Christmas!";
+
+  let y = 600;
+
+  const titleLines = wrapText(ctx, title, 950);
+
+  titleLines.slice(0, 2).forEach(line => {
+    ctx.fillText(line, width / 2, y);
+    y += 115;
+  });
+
+  // Greeting message.
+
+  ctx.fillStyle = textColor;
+  ctx.font = "39px Georgia";
+
+  const message = $("message").value.trim() ||
+    "Wishing you joy and happiness this Christmas!";
+
+  const messageLines = wrapText(ctx, message, 900);
+
+  y += 30;
+
+  messageLines.slice(0, 7).forEach(line => {
+    ctx.fillText(line, width / 2, y);
+    y += 62;
+  });
+
+  // Recipient and sender.
+
+  const recipient = $("recipient").value.trim();
+  const sender = $("sender").value.trim();
+
+  ctx.font = "32px Arial";
+
+  if (recipient) {
+    y += 55;
+    ctx.fillText("For " + recipient, width / 2, y);
+  }
+
+  if (sender) {
+    y += recipient ? 65 : 90;
+    ctx.font = "italic 38px Georgia";
+    ctx.fillText("With love, " + sender, width / 2, y);
+  }
+
+  // Bottom decoration.
+
+  ctx.fillStyle = titleColor;
+  ctx.font = "55px Arial";
+
+  ctx.fillText(
+    decorations.length ? decorations.join("  ") : "✦ ❄ ✦",
+    width / 2,
+    1330
+  );
+
+  return canvas;
+}
+
+// Text wrapping for the downloaded card.
+
+function wrapText(ctx, text, maxWidth) {
+  const words = text.split(/\s+/);
+  const lines = [];
+  let line = "";
+
+  words.forEach(word => {
+    const test = line ? line + " " + word : word;
+
+    if (ctx.measureText(test).width > maxWidth && line) {
+      lines.push(line);
+      line = word;
+    } else {
+      line = test;
+    }
+  });
+
+  if (line) {
+    lines.push(line);
+  }
+
+  return lines;
+}
+
+// Download PNG.
+
+$("downloadBtn").addEventListener("click", () => {
+  try {
+    const canvas = drawCard();
+
+    const link = document.createElement("a");
+
+    link.download = "my-christmas-card.png";
+    link.href = canvas.toDataURL("image/png");
+
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+
+  } catch (error) {
+    console.error("Download error:", error);
+
+    alert(
+      "Unable to download the card. Please try again using an updated browser."
+    );
+  }
+});
+
+// Reset all customisation.
+
+$("resetBtn").addEventListener("click", () => {
+
+  Object.keys(defaults).forEach(id => {
+    $(id).value = defaults[id];
+  });
+
+  document.querySelectorAll(".decoration").forEach(item => {
+    item.checked = ["🎄", "⭐", "❄️"].includes(item.value);
+  });
+
+  updatePreview();
+});
+
+// Initial preview.
+
+updatePreview();
+
+</script>
+
+</body>
+</html>
